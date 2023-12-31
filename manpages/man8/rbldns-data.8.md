@@ -33,13 +33,13 @@ DNS queries for addresses on the list will receive an A record of *a*
 and a TXT record of *txt*. Typically *a* is *127.0.0.2* and *txt* is a
 pointer to a web page about the list.
 
-If *txt* ends with *$*, **rbldns**(8) replaces the *$* with the IP
+If *txt* ends with *\$*, **rbldns**(8) replaces the *\$* with the IP
 address.
 
-#*comment*
+\#*comment*
 
 Comment line. The line is ignored.
 
 # SEE ALSO
-[rbldns(8)](https://github.com/mbhangui/tinydnssec/wiki/rbldns.8)
+[rbldns(8)](https://github.com/indimail/tinydnssec/wiki/rbldns.8)
 http://cr.yp.to/djbdns.html

@@ -15,12 +15,12 @@ for
 
 Normally **tinydns** is set up by the **tinydns-conf**(8) program.
 
-**tinydns** runs chrooted in the directory specified by the *$ROOT*
-environment variable, under the uid and gid specified by the *$UID* and
-*$GID* environment variables.
+**tinydns** runs chrooted in the directory specified by the *\$ROOT*
+environment variable, under the uid and gid specified by the *\$UID* and
+*\$GID* environment variables.
 
 **tinydns** listens for incoming UDP packets addressed to port 53 of
-*$IP*. It does not listen for TCP queries.
+*\$IP*. It does not listen for TCP queries.
 
 **tinydns** answers queries as specified by *data.cdb*, a binary file
 created by **tinydns-data**(8).
@@ -39,6 +39,6 @@ record at least once every day will always have the corresponding NS
 records cached and will never have to talk to parent servers.
 
 # SEE ALSO
-[tinydns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns-conf.8),
-[tinydns-data(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns-data.8),
+[tinydns-conf(8)](https://github.com/indimail/tinydnssec/wiki/tinydns-conf.8),
+[tinydns-data(8)](https://github.com/indimail/tinydnssec/wiki/tinydns-data.8),
 http://cr.yp.to/djbdns.html

@@ -74,14 +74,14 @@ o
 tcpclose clientip:clientport error
 
 o  
-tx gluelessness type name control \[!\|\~\|-\|+\|\*\] serverips...
+tx gluelessness type name control \[!\|~\|-\|+\|\*\] serverips...
 
 IP addresses, ports, ids, and query types are given in hexadecimal
 format.
 
 # DESCRIPTIONS
 
-->  
+-\>  
 cached *type* name
 
 **dnscache** needs some records and found them in the cache. It may have
@@ -95,7 +95,7 @@ log entry.
     	type		The type of records needed.
     	name		The domain name for which records were needed.
 
-->  
+-\>  
 cached *cname* name cname
 
 **dnscache** found the answer to a client query in its cache, and the
@@ -138,7 +138,7 @@ the set of nameservers that are authoritative for *com*.
     	control	The domain name for which server is authoritative.
     	server	The name of a server that is authoritative for control.
 
-->  
+-\>  
 cached *nxdomain* name
 
 **dnscache** needs to find records for *name* and found a cached
@@ -147,7 +147,7 @@ cached *nxdomain* name
     	Field	Meaning
     	name		The domain name for which records were requested.
 
-->  
+-\>  
 drop serial error
 
 **dnscache** decided not to try to respond to a client query.
@@ -160,24 +160,24 @@ drop serial error
 **dnscache** had MAXUDP (400) active UDP queries and received another
 UDP query. It dropped the oldest active query.
 
-->  
+-\>  
 permission denied
 
 **dnscache** received an AXFR request.
 
-->  
+-\>  
 out of memory
 
 **dnscache** could not allocate memory for parsing a query packet or
 building a response.
 
-->  
+-\>  
 servflagged \[%\|-\] serverip
 
 **dnscache** was instructed to omitt name server with '% serverip' or to
 use a standard query for '- serverip'.
 
-->  
+-\>  
 lame serverip name control
 
 **dnscache** found a lame delegation. This means that the server is
@@ -188,7 +188,7 @@ supposed to be authoritative for some domain, but isn't.
     	name		The domain name for which records were requested.
     	control	The domain for which the server is supposed to be authoritative, but isn't.
 
-->  
+-\>  
 nodata serverip ttl type name
 
 **dnscache** received a "no data" response. This means that the server
@@ -203,7 +203,7 @@ type.
     	type		The requested record type.
     	name		The domain name for which records were requested.
 
-->  
+-\>  
 nxdomain serverip ttl name
 
 **dnscache** received a "Name Error" response. This means that the
@@ -216,7 +216,7 @@ server has no records of any type for the requested name.
     			dnscache will not cache a negative response for more than one hour in any case.)
     	name		The domain name for which records were requested.
 
-->  
+-\>  
 query serial clientip:clientport:id type name
 
 **dnscache** received a packet containing a query and intends to try to
@@ -236,7 +236,7 @@ answer it.
     	type		The type of records the client wants.
     	name		The domain name for which the client wants records.
 
-->  
+-\>  
 sent serial length
 
 **dnscache** finished constructing a response to a query. If the query
@@ -250,7 +250,7 @@ data out as part of its main loop.)
     			(See query for an explanation of client request serial numbers.)
     	length	The number of bytes in the response.
 
-->  
+-\>  
 servfail name error
 
 **dnscache** sent a packet with *rcode* 2, "Server failure", because it
@@ -285,14 +285,14 @@ this:
 
     	error	Error message will always be "input/output error".
 
-->  
+-\>  
 starting dnscache listening on IP ... sending queries from ... udp
 maxsize
 
 **dnscache** logs this entry when it starts up and providing information
 on it's binding and the default UDP maximum message size it uses.
 
-->  
+-\>  
 stats query-count cache-motion udp-active edn-active tcp-active
 
 This entry contains statistics about **dnscache's** behavior, both since
@@ -308,8 +308,8 @@ startup and at the moment the entry was logged.
     	edn-active	Number of queries that dnscache has received via EDNS(0) but not yet responded to or dropped.
     	tcp-active	Number of queries that dnscache has received via TCP but not yet responded to or dropped.
 
-->  
-tx gluelessness type name control \[!\|\~\|-\|+\|\*\] serverips...
+-\>  
+tx gluelessness type name control \[!\|~\|-\|+\|\*\] serverips...
 
 This line indicates that **dnscache** transmitted a query.
 
@@ -373,4 +373,4 @@ the
 original
 document
 here
-http://www.dqd.com/\~mayoff/notes/djbdns/dnscache-log.html
+http://www.dqd.com/~mayoff/notes/djbdns/dnscache-log.html

@@ -17,12 +17,12 @@ address of *4.3.2.1.in-addr.arpa*.
 
 Normally **walldns** is set up by the **walldns-conf**(8) program.
 
-**walldns** runs chrooted in the directory specified by the *$ROOT*
-environment variable, under the uid and gid specified by the *$UID* and
-*$GID* environment variables.
+**walldns** runs chrooted in the directory specified by the *\$ROOT*
+environment variable, under the uid and gid specified by the *\$UID* and
+*\$GID* environment variables.
 
 **walldns** listens for incoming UDP packets addressed to port 53 of
-*$IP*. It does not listen for TCP queries.
+*\$IP*. It does not listen for TCP queries.
 
 # Further details
 
@@ -36,5 +36,5 @@ other than A, PTR, and \*.
 **walldns** uses TTLs slightly over one week.
 
 # SEE ALSO
-[walldns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/walldns-conf.8)
+[walldns-conf(8)](https://github.com/indimail/tinydnssec/wiki/walldns-conf.8)
 http://cr.yp.to/djbdns.html

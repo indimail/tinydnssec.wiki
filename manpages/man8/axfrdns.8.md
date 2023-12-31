@@ -11,9 +11,9 @@ its standard input, and responds with locally configured information.
 
 Normally **axfrdns** is set up by the **axfrdns-conf**(8) program.
 
-**axfrdns** runs chrooted in the directory specified by the *$ROOT*
-environment variable, under the uid and gid specified by the *$UID* and
-*$GID* environment variables.
+**axfrdns** runs chrooted in the directory specified by the *\$ROOT*
+environment variable, under the uid and gid specified by the *\$UID* and
+*\$GID* environment variables.
 
 Normally **axfrdns** runs under **tcpserver**(1) to handle TCP
 connections on port 53 of a local IP address.
@@ -29,17 +29,17 @@ created by **tinydns-data**(8). It also responds to normal client
 queries, such as SOA queries, which usually precede zone-transfer
 requests.
 
-**axfrdns** allows zone transfers for any zone listed in the *$AXFR*
+**axfrdns** allows zone transfers for any zone listed in the *\$AXFR*
 environment variable.
 
-*$AXFR* is a slash-separated list of domain names. If *$AXFR* is not
+*\$AXFR* is a slash-separated list of domain names. If *\$AXFR* is not
 set, **axfrdns** allows zone transfers for all zones available in
 *data.cdb*.
 
 **axfrdns** aborts if it runs out of memory, or has trouble reading
 *data.cdb*, or receives a request larger than 512 bytes, or receives a
 truncated request, or receives a zone-transfer request disallowed by
-*$AXFR*, or receives a request not answered by *data.cdb*, or waits 60
+*\$AXFR*, or receives a request not answered by *data.cdb*, or waits 60
 seconds with nothing happening.
 
 # Further notes on zone transfers
@@ -75,7 +75,7 @@ mechanism to express records of arbitrary types;
 *data.cdb*.
 
 # SEE ALSO
-[axfrdns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/axfrdns-conf.8),
-[tinydns-data(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns-data.8),
+[axfrdns-conf(8)](https://github.com/indimail/tinydnssec/wiki/axfrdns-conf.8),
+[tinydns-data(8)](https://github.com/indimail/tinydnssec/wiki/tinydns-data.8),
 tcpserver(1)
 http://cr.yp.to/djbdns.html

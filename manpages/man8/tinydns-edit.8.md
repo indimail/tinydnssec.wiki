@@ -94,7 +94,7 @@ Because this is an alias record, *tinydns-edit* will not fail if there
 happen to already be existing records that use *address .*
 
 # SEE ALSO
-[tinydns-data(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns-data.8)
+[tinydns-data(8)](https://github.com/indimail/tinydnssec/wiki/tinydns-data.8)
 http://cr.yp.to/djbdns.html
 #
 AUTHOR
@@ -121,7 +121,7 @@ MODIFICATIONS
 section
 was
 added.
-[axfrdns(8)](https://github.com/mbhangui/tinydnssec/wiki/axfrdns.8),
+[axfrdns(8)](https://github.com/indimail/tinydnssec/wiki/axfrdns.8),
 is
 now
 mentioned.

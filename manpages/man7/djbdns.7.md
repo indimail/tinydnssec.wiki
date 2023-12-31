@@ -7,24 +7,24 @@ djbdns - overview
 djbdns is a collection of Domain Name System tools. It includes software
 for all the fundamental DNS operations:
 
--   DNS cache: finding addresses of Internet hosts. When a browser wants
-    to contact www.hotwired.com, it first asks a DNS cache, such as
-    djbdns's dnscache, to find the IP address of www.hotwired.com.
-    Internet service providers run dnscache to find IP addresses
-    requested by their customers. If you're running a home computer or a
-    workstation, you can run your own dnscache to speed up your web
-    browsing.
+- DNS cache: finding addresses of Internet hosts. When a browser wants
+  to contact www.hotwired.com, it first asks a DNS cache, such as
+  djbdns's dnscache, to find the IP address of www.hotwired.com.
+  Internet service providers run dnscache to find IP addresses requested
+  by their customers. If you're running a home computer or a
+  workstation, you can run your own dnscache to speed up your web
+  browsing.
 
--   DNS server: publishing addresses of Internet hosts. The IP address
-    of www.hotwired.com is published by HotWired's DNS servers. djbdns
-    includes a general-purpose DNS server, tinydns; network
-    administrators run tinydns to publish the IP addresses of their
-    computers. djbdns also includes special-purpose servers for
-    publishing DNS walls and RBLs.
+- DNS server: publishing addresses of Internet hosts. The IP address of
+  www.hotwired.com is published by HotWired's DNS servers. djbdns
+  includes a general-purpose DNS server, tinydns; network administrators
+  run tinydns to publish the IP addresses of their computers. djbdns
+  also includes special-purpose servers for publishing DNS walls and
+  RBLs.
 
--   DNS client: talking to a DNS cache. djbdns includes a DNS client C
-    library and several command-line DNS client utilities. Programmers
-    use these tools to send requests to DNS caches.
+- DNS client: talking to a DNS cache. djbdns includes a DNS client C
+  library and several command-line DNS client utilities. Programmers use
+  these tools to send requests to DNS caches.
 
 djbdns also includes several DNS debugging tools, notably dnstrace,
 which administrators use to diagnose misconfigured remote servers.
@@ -33,42 +33,41 @@ which administrators use to diagnose misconfigured remote servers.
 
 **Security features**:
 
--   dnscache runs as a dedicated non-root uid inside a chroot jail, so
-    it can't touch the rest of the machine.
+- dnscache runs as a dedicated non-root uid inside a chroot jail, so it
+  can't touch the rest of the machine.
 
--   tinydns runs as another dedicated non-root uid inside its own chroot
-    jail.
+- tinydns runs as another dedicated non-root uid inside its own chroot
+  jail.
 
--   walldns runs as another dedicated non-root uid inside its own chroot
-    jail.
+- walldns runs as another dedicated non-root uid inside its own chroot
+  jail.
 
--   dnscache discards DNS queries from outside a specified list of IP
-    addresses.
+- dnscache discards DNS queries from outside a specified list of IP
+  addresses.
 
--   dnscache and the dns library use a new query ID and a new UDP port
-    for each query packet. They discard DNS responses from any IP
-    address other than the one that the corresponding query was just
-    sent to.
+- dnscache and the dns library use a new query ID and a new UDP port for
+  each query packet. They discard DNS responses from any IP address
+  other than the one that the corresponding query was just sent to.
 
--   dnscache uses a cryptographic generator to select unpredictable port
-    numbers and IDs.
+- dnscache uses a cryptographic generator to select unpredictable port
+  numbers and IDs.
 
--   dnscache is immune to cache poisoning.
+- dnscache is immune to cache poisoning.
 
--   tinydns and walldns never cache information. They do not support
-    recursion.
+- tinydns and walldns never cache information. They do not support
+  recursion.
 
 **Security metafeatures:**
 
--   Security was, and is, one of the primary motivations for the
-    development of djbdns. Every step of the design and implementation
-    has been carefully evaluated from a security perspective.
+- Security was, and is, one of the primary motivations for the
+  development of djbdns. Every step of the design and implementation has
+  been carefully evaluated from a security perspective.
 
--   The djbdns package has been structured to minimize the complexity of
-    security-critical code. The package is modularized for easy review.
+- The djbdns package has been structured to minimize the complexity of
+  security-critical code. The package is modularized for easy review.
 
--   Bug-prone coding practices and libraries have been systematically
-    identified and rejected.
+- Bug-prone coding practices and libraries have been systematically
+  identified and rejected.
 
 **Code complexity**
 
@@ -77,39 +76,39 @@ BIND 9 has nearly 100000 (not 10000) instructions.
 
 Why is BIND so much larger than djbdns? There are several big reasons:
 
--   djbdns uses **easy**-**to**-**parse** configuration file formats.
-    BIND uses hard-to-parse configuration file formats. This is not an
-    accident: the BIND company likes the fact that its complicated,
-    unstable formats are difficult for competitors to handle reliably.
-    In contrast, I'm doing my best to cooperate with external tools.
+- djbdns uses **easy**-**to**-**parse** configuration file formats. BIND
+  uses hard-to-parse configuration file formats. This is not an
+  accident: the BIND company likes the fact that its complicated,
+  unstable formats are difficult for competitors to handle reliably. In
+  contrast, I'm doing my best to cooperate with external tools.
 
--   djbdns relies on external tools to manage files: for example, rsync
-    provides immediate compressed incremental replication. BIND
-    reinvents the wheel: the BIND company developed DNS-specific
-    mechanisms, NOTIFY and IXFR, for (almost) immediate incremental
-    replication. This isn't an accident either.
+- djbdns relies on external tools to manage files: for example, rsync
+  provides immediate compressed incremental replication. BIND reinvents
+  the wheel: the BIND company developed DNS-specific mechanisms, NOTIFY
+  and IXFR, for (almost) immediate incremental replication. This isn't
+  an accident either.
 
--   djbdns relies on external tools, such as ssh and IPSEC, to protect
-    local communications against forgery. BIND again reinvents the
-    wheel: the BIND company developed a DNS-specific anti-forgery
-    mechanism, TSIG.
+- djbdns relies on external tools, such as ssh and IPSEC, to protect
+  local communications against forgery. BIND again reinvents the wheel:
+  the BIND company developed a DNS-specific anti-forgery mechanism,
+  TSIG.
 
--   BIND supports DNSSEC. The BIND company would like you to believe
-    that DNSSEC prevents forgeries; in fact, DNSSEC does not prevent
-    forgeries. (DNSSEC was disabled in the latest BIND release in March
-    2003; did anyone notice?)
+- BIND supports DNSSEC. The BIND company would like you to believe that
+  DNSSEC prevents forgeries; in fact, DNSSEC does not prevent forgeries.
+  (DNSSEC was disabled in the latest BIND release in March 2003; did
+  anyone notice?)
 
--   djbdns has much better internal data structures than BIND. For
-    example, if you're an experienced programmer, you'll find it amusing
-    to compare djbdns's cache.c to the sophomoric tree structures in the
-    BIND code.
+- djbdns has much better internal data structures than BIND. For
+  example, if you're an experienced programmer, you'll find it amusing
+  to compare djbdns's cache.c to the sophomoric tree structures in the
+  BIND code.
 
--   The BIND company keeps claiming that BIND 9 is \`\`auditable'' but
-    never claims to have actually audited it. \`\`History has shown that
-    most large projects have bugs, and that some of these bugs will be
-    security related or otherwise critical,'' Paul Vixie says. \`\`ISC
-    lacks the hubris needed to announce that there will never be another
-    security-related or otherwise critical bug in BIND.''
+- The BIND company keeps claiming that BIND 9 is \`\`auditable'' but
+  never claims to have actually audited it. \`\`History has shown that
+  most large projects have bugs, and that some of these bugs will be
+  security related or otherwise critical,'' Paul Vixie says. \`\`ISC
+  lacks the hubris needed to announce that there will never be another
+  security-related or otherwise critical bug in BIND.''
 
 # The dnscache program
 
@@ -225,7 +224,7 @@ old BIND res\_\*/dn\_\* library.
 The dns library provides several **easy-to-use** DNS lookup routines:
 dns_ip4, dns_ip4_qualify, *dns_name4*, **dns_mx**, and **dns_txt**.
 dns_ip4_qualify supports the traditional configuration mechanisms for
-hostname rewriting: $LOCALDOMAIN, /etc/resolv.conf, and gethostname. It
+hostname rewriting: \$LOCALDOMAIN, /etc/resolv.conf, and gethostname. It
 also supports a powerful new user-controlled rewriting mechanism.
 
 The functions that read /etc/resolv.conf automatically reread it every
@@ -294,7 +293,7 @@ address in a file on disk. Your computer sends its question to the root
 server, and receives a response from the root server's data:
 
 +--------+ network-surveys.cr.yp.to? +-----------+ \| Your \|
---------------------------> \|198.41.0.4 \| \|computer\|
+--------------------------\> \|198.41.0.4 \| \|computer\|
 \<--------------- \|root server\| +--------+ &to:198.6.1.82
 +-----------+
 
@@ -309,7 +308,7 @@ Your computer sends its question to that DNS server, and receives a
 response:
 
 +--------+ network-surveys.cr.yp.to? +----------+ \| Your \|
---------------------------> \|198.6.1.82\| \|computer\|
+--------------------------\> \|198.6.1.82\| \|computer\|
 \<------------------------ \|.to server\| +--------+
 &yp.to:131.193.178.160 +----------+
 
@@ -324,7 +323,7 @@ Your computer sends its question to that DNS server, and receives a
 response:
 
 +--------+ network-surveys.cr.yp.to? +---------------+ \| Your \|
-------------------------------------------> \|131.193.178.160\|
+------------------------------------------\> \|131.193.178.160\|
 \|computer\| \<------------------------------------------ \| .yp.to
 server \| +--------+ =network-surveys.cr.yp.to:131.193.178.100
 +---------------+
@@ -423,17 +422,17 @@ address.
 Here is how to set up your computer so that it can find addresses of
 Internet hosts. Exceptions:
 
--   If your computer has a slow Internet connection, you should use the
-    home computer instructions instead.
+- If your computer has a slow Internet connection, you should use the
+  home computer instructions instead.
 
--   If you want your computer to find addresses on behalf of other
-    computers on your network, you should use the external cache
-    instructions instead.
+- If you want your computer to find addresses on behalf of other
+  computers on your network, you should use the external cache
+  instructions instead.
 
--   If your computer is running a DHCP client to obtain a dynamically
-    assigned IP address from your ISP, and if your DHCP client cannot be
-    configured to discard external DNS cache information, you will have
-    to use the no-cache instructions instead.
+- If your computer is running a DHCP client to obtain a dynamically
+  assigned IP address from your ISP, and if your DHCP client cannot be
+  configured to discard external DNS cache information, you will have to
+  use the no-cache instructions instead.
 
 These instructions assume that you have already installed indimail,
 indimail-mta, tinydnssec or daemontools and djbdns, and that svscan is
@@ -596,8 +595,8 @@ change later.
 \[step\]  
 If your computer is running a DHCP client to obtain a dynamically
 assigned IP address from your ISP, configure the DHCP client to make
-external DNS cache information available to dnscache, and skip to
-step 7.
+external DNS cache information available to dnscache, and skip to step
+7.
 
 \[step\]  
 Find out the IP address of the external DNS cache. Many ISPs call this
@@ -807,8 +806,8 @@ change later.
 \[step\]  
 If your computer is running a DHCP client to obtain a dynamically
 assigned IP address from your ISP, configure the DHCP client to make
-external DNS cache information available to dnscache, and skip to
-step 8.
+external DNS cache information available to dnscache, and skip to step
+8.
 
 \[step\]  
 Find out the IP address of the ISP's external cache. Many ISPs call this
@@ -913,19 +912,19 @@ the 1-day cache motion. (Or extrapolate, using ps to see how long the
 dnscache process has been running.) Now divide the cache size by the
 1-day cache motion:
 
--   0.01: The cache cycle time is roughly 15 minutes. Almost all DNS
-    records have larger TTL (\`\`time to live'') settings; they could be
-    cached longer if the cache were larger.
+- 0.01: The cache cycle time is roughly 15 minutes. Almost all DNS
+  records have larger TTL (\`\`time to live'') settings; they could be
+  cached longer if the cache were larger.
 
--   0.1: The cache cycle time is roughly 2 hours. This is above the AOL
-    address TTL, but it's below the TTL of most records.
+- 0.1: The cache cycle time is roughly 2 hours. This is above the AOL
+  address TTL, but it's below the TTL of most records.
 
--   1: The cache cycle time is roughly 1 day. There's still some benefit
-    to a larger cache.
+- 1: The cache cycle time is roughly 1 day. There's still some benefit
+  to a larger cache.
 
--   10: The cache cycle time is over a week. This leaves ample room for
-    growth; the maximum common TTL is 3 days. dnscache won't save
-    records for more than a week in any case.
+- 10: The cache cycle time is over a week. This leaves ample room for
+  growth; the maximum common TTL is 3 days. dnscache won't save records
+  for more than a week in any case.
 
 Another way to measure cache effectiveness is to divide the cache motion
 by the query count, which is the first number after stats. When the
@@ -965,8 +964,8 @@ cache on the same computer. The system administrator can list several
 DNS caches in /etc/resolv.conf by including several nameserver lines.
 Servers after the 16th are ignored.
 
-You can override /etc/resolv.conf by setting the $DNSCACHEIP environment
-variable. For example,
+You can override /etc/resolv.conf by setting the \$DNSCACHEIP
+environment variable. For example,
 
         env DNSCACHEIP=127.0.0.1 dnsip www.aol.com
 
@@ -985,15 +984,15 @@ Different DNS client programs use different procedures for contacting
 caches. Three differences between the djbdns procedure and other
 procedures:
 
--   Most programs use only /etc/resolv.conf. They don't know anything
-    about $DNSCACHEIP.
+- Most programs use only /etc/resolv.conf. They don't know anything
+  about \$DNSCACHEIP.
 
--   Most programs use a different retransmission strategy.
+- Most programs use a different retransmission strategy.
 
--   Most long-running programs don't notice changes in /etc/resolv.conf;
-    they read /etc/resolv.conf when they start, and they don't reread it
-    until they are restarted. In contrast, the djbdns procedure checks
-    for changes every 10 minutes or 10000 uses.
+- Most long-running programs don't notice changes in /etc/resolv.conf;
+  they read /etc/resolv.conf when they start, and they don't reread it
+  until they are restarted. In contrast, the djbdns procedure checks for
+  changes every 10 minutes or 10000 uses.
 
 # User's guide to name qualification
 
@@ -1008,7 +1007,7 @@ routine in djbdns, and by programs that use the dns_ip4_qualify routine.
 Normally the djbdns qualification procedure follows instructions listed
 in /etc/dnsrewrite, a file created by your system administrator. You can
 override /etc/dnsrewrite by creating your own file and setting the
-$DNSREWRITEFILE environment variable to the name of that file.
+\$DNSREWRITEFILE environment variable to the name of that file.
 
 Sample instructions:
 
@@ -1026,16 +1025,15 @@ Sample instructions:
 Instructions are followed in order, each at most once. There are four
 types of instructions:
 
--   =post:new means that the host name post is replaced by new.
+- =post:new means that the host name post is replaced by new.
 
--   \*post:new means that any name of the form prepost is replaced by
-    prenew.
+- \*post:new means that any name of the form prepost is replaced by
+  prenew.
 
--   ?post:new means that any name of the form prepost, where pre does
-    not contain dots or brackets, is replaced by prenew.
+- ?post:new means that any name of the form prepost, where pre does not
+  contain dots or brackets, is replaced by prenew.
 
--   -post:new means that any name of the form prepost is replaced by
-    new.
+- -post:new means that any name of the form prepost is replaced by new.
 
 **Searching**
 
@@ -1070,7 +1068,7 @@ If the rewriting-instructions file does not exist, the djbdns
 qualification procedure looks for a local domain name in three places:
 
   
-the $LOCALDOMAIN environment variable, if it is set; or
+the \$LOCALDOMAIN environment variable, if it is set; or
 
 \[step\]  
 the first domain or search line in /etc/resolv.conf, if /etc/resolv.conf
@@ -1086,7 +1084,7 @@ It then creates rewriting instructions of the form
 
 so that .domain is added to any name without dots or brackets.
 
-You can specify searching in $LOCALDOMAIN by using several domain names
+You can specify searching in \$LOCALDOMAIN by using several domain names
 separated by spaces. Your system administrator can specify searching in
 /etc/resolv.conf by putting several domains on a search line.
 
@@ -1096,21 +1094,20 @@ Different DNS client programs use different qualification procedures.
 Two major differences between the djbdns qualification procedure and
 other qualification procedures:
 
--   Most programs use only /etc/resolv.conf. They don't know anything
-    about /etc/dnsrewrite and $DNSREWRITEFILE.
+- Most programs use only /etc/resolv.conf. They don't know anything
+  about /etc/dnsrewrite and \$DNSREWRITEFILE.
 
--   Most long-running programs don't notice changes in /etc/resolv.conf;
-    they read /etc/resolv.conf when they start, and they don't reread it
-    until they are restarted. In contrast, the djbdns qualification
-    procedure checks for changes every 10 minutes or 10000 uses.
+- Most long-running programs don't notice changes in /etc/resolv.conf;
+  they read /etc/resolv.conf when they start, and they don't reread it
+  until they are restarted. In contrast, the djbdns qualification
+  procedure checks for changes every 10 minutes or 10000 uses.
 
 Two minor differences:
 
--   Some programs interpret a domain line in /etc/resolv.conf as
-    specifying a search list consisting of various suffixes of the
-    domain.
+- Some programs interpret a domain line in /etc/resolv.conf as
+  specifying a search list consisting of various suffixes of the domain.
 
--   Many programs will search the local domain for names with dots.
+- Many programs will search the local domain for names with dots.
 
 If you want the local domain searched for names with dots, you can set
 it up with rewriting:
@@ -1686,26 +1683,26 @@ of all names ending with heaven.af.mil and 7.8.1.in-addr.arpa:
 
 These commands also tell the server
 
--   to advertise a.ns.heaven.af.mil with IP address 1.8.7.200 and
-    b.ns.heaven.af.mil with IP address 1.8.7.201 as the heaven.af.mil
-    DNS servers, and
+- to advertise a.ns.heaven.af.mil with IP address 1.8.7.200 and
+  b.ns.heaven.af.mil with IP address 1.8.7.201 as the heaven.af.mil DNS
+  servers, and
 
--   to advertise a.ns.7.8.1.in-addr.arpa with IP address 1.8.7.200 and
-    b.ns.7.8.1.in-addr.arpa with IP address 1.8.7.201 as the
-    7.8.1.in-addr.arpa DNS servers.
+- to advertise a.ns.7.8.1.in-addr.arpa with IP address 1.8.7.200 and
+  b.ns.7.8.1.in-addr.arpa with IP address 1.8.7.201 as the
+  7.8.1.in-addr.arpa DNS servers.
 
 Second, the parent server needs to delegate the name to your servers.
 Caches around the Internet will not ask your server about a name unless
 that name has been delegated to your servers. In the above example,
 
--   the administrator of af.mil needs to delegate heaven.af.mil to the
-    server a.ns.heaven.af.mil running on IP address 1.8.7.200 and the
-    server b.ns.heaven.af.mil running on IP address 1.8.7.201, and
+- the administrator of af.mil needs to delegate heaven.af.mil to the
+  server a.ns.heaven.af.mil running on IP address 1.8.7.200 and the
+  server b.ns.heaven.af.mil running on IP address 1.8.7.201, and
 
--   the administrator of 8.1.in-addr.arpa needs to delegate
-    7.8.1.in-addr.arpa to the server a.ns.7.8.1.in-addr.arpa running on
-    IP address 1.8.7.200 and the server b.ns.7.8.1.in-addr.arpa running
-    on IP address 1.8.7.201.
+- the administrator of 8.1.in-addr.arpa needs to delegate
+  7.8.1.in-addr.arpa to the server a.ns.7.8.1.in-addr.arpa running on IP
+  address 1.8.7.200 and the server b.ns.7.8.1.in-addr.arpa running on IP
+  address 1.8.7.201.
 
 To avoid triggering a BIND bug, the parent server must use the a.ns and
 b.ns names, not alternate names with the same IP addresses. You can tell
@@ -1720,12 +1717,12 @@ with .heaven.af.mil.
 
 Common practice is to set up two types of names:
 
--   Computer names. Choose a name for each computer, and run add-host
-    with the computer's name and IP address. You also have to tell the
-    computer to respond to that IP address.
+- Computer names. Choose a name for each computer, and run add-host with
+  the computer's name and IP address. You also have to tell the computer
+  to respond to that IP address.
 
--   Service names. For each service (www, pop, etc.), run add-alias with
-    the service's name and IP address.
+- Service names. For each service (www, pop, etc.), run add-alias with
+  the service's name and IP address.
 
 Distinguishing computer names from service names is helpful if you
 decide later to move a service from one computer to another.
@@ -1779,18 +1776,18 @@ be exactly one IP address for the computer name.
 
 Here are some good sources of computer names:
 
--   Animals: lion, tiger, bear, etc. But don't use these if you're a
-    biologist studying animals! Computer names should be words that you
-    don't normally use in other contexts.
+- Animals: lion, tiger, bear, etc. But don't use these if you're a
+  biologist studying animals! Computer names should be words that you
+  don't normally use in other contexts.
 
--   Planets: mercury, venus, mars, etc. But don't use these if you're an
-    astronomer!
+- Planets: mercury, venus, mars, etc. But don't use these if you're an
+  astronomer!
 
--   Deities: zeus, athena, hermes, etc.
+- Deities: zeus, athena, hermes, etc.
 
--   Elements: hydrogen, helium, lithium, etc.
+- Elements: hydrogen, helium, lithium, etc.
 
--   Flowers: tulip, rose, lilac, etc.
+- Flowers: tulip, rose, lilac, etc.
 
 If you add a second IP address to a computer, it's generally a good idea
 to use add-host with a new name, as if the second IP address were
@@ -1980,15 +1977,15 @@ Remove the heaven.af.mil data from the old servers. That's it.
 Here is how to configure your DNS cache to contact your DNS servers for
 information about particular names. This feature has two common uses:
 
--   Local names. For example, you can set up the name pop.3 in your DNS
-    server, and tell your DNS cache to contact your DNS server for all
-    .3 information. Clients using your DNS cache can see pop.3.
+- Local names. For example, you can set up the name pop.3 in your DNS
+  server, and tell your DNS cache to contact your DNS server for all .3
+  information. Clients using your DNS cache can see pop.3.
 
--   More reliable access to global names. For example, if www.x.org is
-    published by your DNS servers, you can tell your DNS cache to
-    contact your DNS servers for all .x.org information. Clients using
-    your DNS cache can see www.x.org even if your connection to the
-    Internet is down.
+- More reliable access to global names. For example, if www.x.org is
+  published by your DNS servers, you can tell your DNS cache to contact
+  your DNS servers for all .x.org information. Clients using your DNS
+  cache can see www.x.org even if your connection to the Internet is
+  down.
 
 It isn't easy to choose a safe top-level local name. The global root
 operators add new top-level names every once in a while: for example,
@@ -2115,14 +2112,14 @@ the service is up:
 If you're in one of the following situations, you need to configure your
 DNS server to answer TCP queries:
 
--   You want to publish record sets larger than 512 bytes. (This is
-    almost always a mistake.)
+- You want to publish record sets larger than 512 bytes. (This is almost
+  always a mistake.)
 
--   You want to allow outgoing zone transfers, for example to a
-    third-party server.
+- You want to allow outgoing zone transfers, for example to a
+  third-party server.
 
--   A parent server refuses to delegate a name to you until you set up
-    TCP service.
+- A parent server refuses to delegate a name to you until you set up TCP
+  service.
 
 If you aren't in any of those situations, you have no need to provide
 TCP service, and you should not set it up. DNS-over-TCP is much slower
@@ -2189,16 +2186,16 @@ will automatically return a random set of 8 addresses.
 If one of your web servers crashes, the effect on users will depend on
 how their browsers behave:
 
--   Silly behavior: I've heard rumors of obsolete browsers that give up
-    after a single IP address.
+- Silly behavior: I've heard rumors of obsolete browsers that give up
+  after a single IP address.
 
--   Standard behavior: Most browsers move on to the next IP address
-    after the first connection attempt times out. A server outage
-    produces a long delay but not a failure.
+- Standard behavior: Most browsers move on to the next IP address after
+  the first connection attempt times out. A server outage produces a
+  long delay but not a failure.
 
--   Smart behavior: To reduce the delay, smart browsers try each address
-    with a two-second timeout before retrying each address with a long
-    timeout.
+- Smart behavior: To reduce the delay, smart browsers try each address
+  with a two-second timeout before retrying each address with a long
+  timeout.
 
 You can eliminate delays by removing IP addresses of web servers that
 have crashed. tinydns is designed to work with external programs that
@@ -2268,7 +2265,7 @@ and that you have two computers running DNS servers, the first server on
 IP address 1.8.7.200 and the second server on IP address 1.8.7.201.
 
 Second-level names in .com etc. are not free. You will need to pay for
-the name. Current fees (October 2002) are around US$10/year, depending
+the name. Current fees (October 2002) are around US\$10/year, depending
 on which company you use to register the name. These instructions assume
 that you use Joker to register the name.
 
@@ -2620,7 +2617,7 @@ After you make changes to data, type make to tell tinydns to publish the
 new information. If there's a syntax error, make will print a message on
 your screen, and tinydns will continue using the old information. You
 can maintain data the same way you maintained your BIND zone files. Each
-line produced by axfr-get (except for the initial # ... auto axfr-get
+line produced by axfr-get (except for the initial \# ... auto axfr-get
 line, which you can remove) corresponds to a line in a BIND zone file:
 
          # panic.mil. 3600 IN SOA dns1.panic.mil. hostmaster.panic.mil. 10455 7200 3600 604800 3600
@@ -2815,13 +2812,13 @@ For concreteness, let's say you're running BIND on two computers,
 dns1.panic.mil and dns2.panic.mil, with IP addresses 1.8.7.33 and
 1.8.7.55. These computers have two functions:
 
--   They are DNS servers, publishing information about your own hosts.
-    You are editing that information on dns1.panic.mil; dns2.panic.mil
-    is using zone transfers to copy the information from 1.8.7.33.
+- They are DNS servers, publishing information about your own hosts. You
+  are editing that information on dns1.panic.mil; dns2.panic.mil is
+  using zone transfers to copy the information from 1.8.7.33.
 
--   They are DNS caches, finding addresses of other Internet hosts. Your
-    client computers have nameserver 1.8.7.33 and nameserver 1.8.7.55 in
-    /etc/resolv.conf.
+- They are DNS caches, finding addresses of other Internet hosts. Your
+  client computers have nameserver 1.8.7.33 and nameserver 1.8.7.55 in
+  /etc/resolv.conf.
 
 Before you upgrade from BIND, you will have to put these two different
 functions on different IP addresses, as explained here.
@@ -2863,22 +2860,20 @@ Internet.
 
 Here's the current situation:
 
--   You have one computer with IP addresses 1.8.7.33
-    (dnscache1.panic.mil) and 1.8.7.91 (dns1.panic.mil), and another
-    computer with IP addresses 1.8.7.55 (dnscache2.panic.mil) and
-    1.8.7.92 (dns2.panic.mil).
+- You have one computer with IP addresses 1.8.7.33 (dnscache1.panic.mil)
+  and 1.8.7.91 (dns1.panic.mil), and another computer with IP addresses
+  1.8.7.55 (dnscache2.panic.mil) and 1.8.7.92 (dns2.panic.mil).
 
--   You have DNS servers running on 1.8.7.91 and 1.8.7.92. Computers
-    around the Internet are contacting 1.8.7.91 and 1.8.7.92 for the
-    addresses of your hosts.
+- You have DNS servers running on 1.8.7.91 and 1.8.7.92. Computers
+  around the Internet are contacting 1.8.7.91 and 1.8.7.92 for the
+  addresses of your hosts.
 
--   You have DNS caches running on 1.8.7.33 and 1.8.7.55. Your clients
-    are contacting 1.8.7.33 and 1.8.7.55 for the addresses of Internet
-    hosts.
+- You have DNS caches running on 1.8.7.33 and 1.8.7.55. Your clients are
+  contacting 1.8.7.33 and 1.8.7.55 for the addresses of Internet hosts.
 
--   You can now follow the strategy 3 instructions. Those instructions
-    will switch the DNS-cache software from BIND to dnscache, leaving
-    BIND in place as the DNS-server software.
+- You can now follow the strategy 3 instructions. Those instructions
+  will switch the DNS-cache software from BIND to dnscache, leaving BIND
+  in place as the DNS-server software.
 
 # How to run an external cache in place of an existing BIND cache, strategy 3
 
@@ -3075,41 +3070,41 @@ program right now.
 
 # See Also
 resolver(3)
-[curvedns(8)](https://github.com/mbhangui/tinydnssec/wiki/curvedns.8),
-[curvedns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/curvedns-conf.8),
-[dnscache(8)](https://github.com/mbhangui/tinydnssec/wiki/dnscache.8),
-[dnscache-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/dnscache-conf.8),
-[axfrdns(8)](https://github.com/mbhangui/tinydnssec/wiki/axfrdns.8),
-[axfrdns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/axfrdns-conf.8),
+[curvedns(8)](https://github.com/indimail/tinydnssec/wiki/curvedns.8),
+[curvedns-conf(8)](https://github.com/indimail/tinydnssec/wiki/curvedns-conf.8),
+[dnscache(8)](https://github.com/indimail/tinydnssec/wiki/dnscache.8),
+[dnscache-conf(8)](https://github.com/indimail/tinydnssec/wiki/dnscache-conf.8),
+[axfrdns(8)](https://github.com/indimail/tinydnssec/wiki/axfrdns.8),
+[axfrdns-conf(8)](https://github.com/indimail/tinydnssec/wiki/axfrdns-conf.8),
 axfrdns-get(8)
-[tinydns(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns.8),
-[tinydns-data(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns-data.8),
-[tinydns-edit(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns-edit.8),
-[tinydns-get(1)](https://github.com/mbhangui/tinydnssec/wiki/tinydns-get.1),
-[tinydns-data(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns-data.8),
-[tinydns-sign(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns-sign.8),
+[tinydns(8)](https://github.com/indimail/tinydnssec/wiki/tinydns.8),
+[tinydns-data(8)](https://github.com/indimail/tinydnssec/wiki/tinydns-data.8),
+[tinydns-edit(8)](https://github.com/indimail/tinydnssec/wiki/tinydns-edit.8),
+[tinydns-get(1)](https://github.com/indimail/tinydnssec/wiki/tinydns-get.1),
+[tinydns-data(8)](https://github.com/indimail/tinydnssec/wiki/tinydns-data.8),
+[tinydns-sign(8)](https://github.com/indimail/tinydnssec/wiki/tinydns-sign.8),
 cdb(3)
-[dnsfilter(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsfilter.1),
-[dnsip(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsip.1),
-[dnsipq(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsipq.1),
-[dnsname(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsname.1),
-[dnsnamex(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsnamex.1),
-[dnsmx(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsmx.1),
-[dnstxt(1)](https://github.com/mbhangui/tinydnssec/wiki/dnstxt.1),
-[dnsqr(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsqr.1),
-[dnsq(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsq.1),
-[dnstrace(1)](https://github.com/mbhangui/tinydnssec/wiki/dnstrace.1),
-[dnstracesort(1)](https://github.com/mbhangui/tinydnssec/wiki/dnstracesort.1),
+[dnsfilter(1)](https://github.com/indimail/tinydnssec/wiki/dnsfilter.1),
+[dnsip(1)](https://github.com/indimail/tinydnssec/wiki/dnsip.1),
+[dnsipq(1)](https://github.com/indimail/tinydnssec/wiki/dnsipq.1),
+[dnsname(1)](https://github.com/indimail/tinydnssec/wiki/dnsname.1),
+[dnsnamex(1)](https://github.com/indimail/tinydnssec/wiki/dnsnamex.1),
+[dnsmx(1)](https://github.com/indimail/tinydnssec/wiki/dnsmx.1),
+[dnstxt(1)](https://github.com/indimail/tinydnssec/wiki/dnstxt.1),
+[dnsqr(1)](https://github.com/indimail/tinydnssec/wiki/dnsqr.1),
+[dnsq(1)](https://github.com/indimail/tinydnssec/wiki/dnsq.1),
+[dnstrace(1)](https://github.com/indimail/tinydnssec/wiki/dnstrace.1),
+[dnstracesort(1)](https://github.com/indimail/tinydnssec/wiki/dnstracesort.1),
 dq(1)
 dqcache(8)
 dqcache-conf(8)
 dqcache-makekey(1)
-[pickdns(8)](https://github.com/mbhangui/tinydnssec/wiki/pickdns.8),
-[pickdns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/pickdns-conf.8),
-[pickdns-data(8)](https://github.com/mbhangui/tinydnssec/wiki/pickdns-data.8),
-[rbldns(8)](https://github.com/mbhangui/tinydnssec/wiki/rbldns.8),
-[rbldns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/rbldns-conf.8),
-[rbldns-data(8)](https://github.com/mbhangui/tinydnssec/wiki/rbldns-data.8),
-[walldns(8)](https://github.com/mbhangui/tinydnssec/wiki/walldns.8),
-[walldns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/walldns-conf.8),
+[pickdns(8)](https://github.com/indimail/tinydnssec/wiki/pickdns.8),
+[pickdns-conf(8)](https://github.com/indimail/tinydnssec/wiki/pickdns-conf.8),
+[pickdns-data(8)](https://github.com/indimail/tinydnssec/wiki/pickdns-data.8),
+[rbldns(8)](https://github.com/indimail/tinydnssec/wiki/rbldns.8),
+[rbldns-conf(8)](https://github.com/indimail/tinydnssec/wiki/rbldns-conf.8),
+[rbldns-data(8)](https://github.com/indimail/tinydnssec/wiki/rbldns-data.8),
+[walldns(8)](https://github.com/indimail/tinydnssec/wiki/walldns.8),
+[walldns-conf(8)](https://github.com/indimail/tinydnssec/wiki/walldns-conf.8),
 qualifications(5)

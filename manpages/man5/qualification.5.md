@@ -17,13 +17,13 @@ programs that use the **dns_ip4_qualify**(3) routine.
 Normally the djbdns qualification procedure follows instructions listed
 in */etc/dnsrewrite*, a file created by your system administrator. You
 can override */etc/dnsrewrite* by creating your own file and setting the
-*$DNSREWRITEFILE* environment variable to the name of that file.
+*\$DNSREWRITEFILE* environment variable to the name of that file.
 
 Sample instructions:
 
-# anything.local -> me -.local:me # me -> 127.0.0.1 =me:127.0.0.1 #
-any.name.a -> any.name.af.mil \*.a:.af.mil # any-name-without-dots ->
-any-name-without-dots.heaven.af.mil ?:.heaven.af.mil # remove trailing
+\# anything.local -\> me -.local:me \# me -\> 127.0.0.1 =me:127.0.0.1 \#
+any.name.a -\> any.name.af.mil \*.a:.af.mil \# any-name-without-dots -\>
+any-name-without-dots.heaven.af.mil ?:.heaven.af.mil \# remove trailing
 dot \*.:
 
 Instructions are followed in order, each at most once. There are four
@@ -75,7 +75,7 @@ If the rewriting-instructions file does not exist, the djbdns
 qualification procedure looks for a local domain name in three places:
 
 1\.  
-the *$LOCALDOMAIN* environment variable, if it is set; or
+the *\$LOCALDOMAIN* environment variable, if it is set; or
 
 2\.  
 the first *domain* or *search* line in */etc/resolv.conf*, if
@@ -90,7 +90,7 @@ It then creates rewriting instructions of the form
 
 so that .*domain* is added to any name without dots or brackets.
 
-You can specify searching in *$LOCALDOMAIN* by using several domain
+You can specify searching in *\$LOCALDOMAIN* by using several domain
 names separated by spaces. Your system administrator can specify
 searching in */etc/resolv.conf* by putting several domains on a *search*
 line.
@@ -102,7 +102,7 @@ Two major differences between the djbdns qualification procedure and
 other qualification procedures:
 
 > Most programs use only */etc/resolv.conf*. They don't know anything
-> about */etc/dnsrewrite* and *$DNSREWRITEFILE*.
+> about */etc/dnsrewrite* and *\$DNSREWRITEFILE*.
 >
 > Most long-running programs don't notice changes in */etc/resolv.conf*;
 > they read */etc/resolv.conf* when they start, and they don't reread it
@@ -119,10 +119,10 @@ Two minor differences:
 If you want the local domain searched for names with dots, you can set
 it up with rewriting:
 
-# aol.com -> aol.com or aol.com.heaven.af.mil \*:++.heaven.af.mil # but
-skip directly to heaven.af.mil if no dots
+\# aol.com -\> aol.com or aol.com.heaven.af.mil \*:++.heaven.af.mil \#
+but skip directly to heaven.af.mil if no dots
 ?++.heaven.af.mil:.heaven.af.mil
 
 # SEE ALSO
-[dnsipq(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsipq.1)
+[dnsipq(1)](https://github.com/indimail/tinydnssec/wiki/dnsipq.1)
 http://cr.yp.to/djbdns.html

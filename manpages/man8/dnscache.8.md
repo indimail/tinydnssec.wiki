@@ -19,19 +19,19 @@ DNS servers. It caches the responses to save time later.
 
 Normally **dnscache** is set up by the **dnscache-conf**(8) program.
 
-**dnscache** runs chrooted in the directory specified by the *$ROOT*
-environment variable, under the uid and gid specified by the *$UID* and
-*$GID* environment variables.
+**dnscache** runs chrooted in the directory specified by the *\$ROOT*
+environment variable, under the uid and gid specified by the *\$UID* and
+*\$GID* environment variables.
 
 **dnscache** listens for incoming UDP packets and TCP connections
-addressed to port 53 of *$IP*. Typically *$IP* is *127.0.0.1*, but it
+addressed to port 53 of *\$IP*. Typically *\$IP* is *127.0.0.1*, but it
 can also be an externally accessible IP address.
 
 **dnscache** accepts a packet or connection from IP address *1.2.3.4* if
 it sees a file named *ip/1.2.3.4* or *ip/1.2.3* or *ip/1.2* or *ip/1*.
 
-**dnscache** sends outgoing packets from high ports of *$IPSEND*.
-Typically *$IPSEND* is *0.0.0.0*, meaning the machine's primary IP
+**dnscache** sends outgoing packets from high ports of *\$IPSEND*.
+Typically *\$IPSEND* is *0.0.0.0*, meaning the machine's primary IP
 address.
 
 **dnscache** reads a seed, up to 128 bytes, from standard input, and
@@ -45,7 +45,7 @@ addresses listed in *servers/moon.af.mil*, for example, then
 addresses, and will not cache records for *anything.moon.af.mil* from
 outside servers such as the root servers.
 
-Versions 1.03 and above: If *$FORWARDONLY* is set, **dnscache** treats
+Versions 1.03 and above: If *\$FORWARDONLY* is set, **dnscache** treats
 *servers/@* as a list of IP addresses for other caches, not root
 servers. It forwards queries to those caches the same way that a client
 does, rather than contacting a chain of servers according to NS records.
@@ -81,7 +81,7 @@ queries, **dnscache** drops the oldest query. If a new TCP connection
 arrives when **dnscache** is already handling 20 simultaneous TCP
 connections, **dnscache** drops the oldest connection.
 
-**dnscache** uses a fixed-size cache, as controlled by the *$CACHESIZE*
+**dnscache** uses a fixed-size cache, as controlled by the *\$CACHESIZE*
 environment variable. Roughly 5% of the cache is used for a hash table.
 The rest is used for cache entries (including 8-byte Y2038-compliant
 expiration times):
@@ -143,7 +143,7 @@ section is truncated by UDP length limits, it is eliminated entirely.
 
 **dnscache** tries to prevent local users from snooping on other local
 users. It discards non-recursive queries; it discards inverse queries;
-and it discards zone-transfer requests. If *$HIDETTL* is set,
+and it discards zone-transfer requests. If *\$HIDETTL* is set,
 **dnscache** always uses a TTL of 0 in its responses. In versions before
 1.03, **dnscache** always uses a TTL of 0 in its responses.
 
@@ -192,5 +192,5 @@ PTR record of *localhost*.
 (e.g.) the domain name *192.48.96.2* an A record of *192.48.96.2*.
 
 # SEE ALSO
-[dnscache-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/dnscache-conf.8)
+[dnscache-conf(8)](https://github.com/indimail/tinydnssec/wiki/dnscache-conf.8)
 http://cr.yp.to/djbdns.html

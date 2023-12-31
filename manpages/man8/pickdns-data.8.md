@@ -26,10 +26,10 @@ This type of line is used by programs that automatically edit data to
 temporarily exclude addresses of overloaded or dead machines.The line is
 ignored.
 
-#*comment*
+\#*comment*
 
 Comment line. The line is ignored.
 
 # SEE ALSO
-[pickdns(8)](https://github.com/mbhangui/tinydnssec/wiki/pickdns.8)
+[pickdns(8)](https://github.com/indimail/tinydnssec/wiki/pickdns.8)
 http://cr.yp.to/djbdns.html

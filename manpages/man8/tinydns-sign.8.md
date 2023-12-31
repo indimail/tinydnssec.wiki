@@ -22,38 +22,37 @@ In the second form, tinydns-sign reads key pairs from each given
 *keyfile*. It then reads a *tinydns-data* (8) file from STDIN and writes
 the same file to STDOUT, with the following modifications:
 
--   It will delete all generic records with RRTYPE DS (43), RRSIG (46),
-    DNSKEY (48), NSEC3(50), NSEC3PARAM(51) and private types 65281
-    and 65282.
+- It will delete all generic records with RRTYPE DS (43), RRSIG (46),
+  DNSKEY (48), NSEC3(50), NSEC3PARAM(51) and private types 65281 and
+  65282.
 
--   It will turn each . record into a Z record and a & record.
+- It will turn each . record into a Z record and a & record.
 
--   It will adjust the serial number of all Z records to the current
-    time, unless the serial number begins with two zeroes. Note that an
-    SOA must have a fixed serial for generating a matching RRSIG record.
+- It will adjust the serial number of all Z records to the current time,
+  unless the serial number begins with two zeroes. Note that an SOA must
+  have a fixed serial for generating a matching RRSIG record.
 
--   It will create new DS, DNSKEY and NSEC3PARAM records from each
-    corresponding pseudo record (see below) present in the file.
+- It will create new DS, DNSKEY and NSEC3PARAM records from each
+  corresponding pseudo record (see below) present in the file.
 
--   It will create NSEC3 records for all names in all zones that have at
-    least one DNSKEY and NSEC3PARAM in the file.
+- It will create NSEC3 records for all names in all zones that have at
+  least one DNSKEY and NSEC3PARAM in the file.
 
--   It will create a generic record with type 65281 for each name
-    (including empty non-terminals) containing the owner of its matching
-    NSEC3 RR.
+- It will create a generic record with type 65281 for each name
+  (including empty non-terminals) containing the owner of its matching
+  NSEC3 RR.
 
--   It will create generic records with type 65282 for each hex digit
-    (i. e. 0-9a-f) below the zone apex containing all NSEC3 hashes
-    starting with that digit.
+- It will create generic records with type 65282 for each hex digit
+  (i. e. 0-9a-f) below the zone apex containing all NSEC3 hashes
+  starting with that digit.
 
--   It will create RRSIG records for all RR-sets in all zones that have
-    at least one DNSKEY in the file. If both DNSKEYS with and without
-    the SEP flag set are present, then those with the SEP flag will be
-    used only for RRSIGs on DNSKEY RRs and those without the SEP flag
-    will be used for the remaining RR-sets. Otherwise, RRSIGs will be
-    created using all DNSKEYs. RRSIGs will be valid beginning one hour
-    in the past and ending at (now + *ttl*) seconds. *ttl* defaults to
-    432000 (5 days).
+- It will create RRSIG records for all RR-sets in all zones that have at
+  least one DNSKEY in the file. If both DNSKEYS with and without the SEP
+  flag set are present, then those with the SEP flag will be used only
+  for RRSIGs on DNSKEY RRs and those without the SEP flag will be used
+  for the remaining RR-sets. Otherwise, RRSIGs will be created using all
+  DNSKEYs. RRSIGs will be valid beginning one hour in the past and
+  ending at (now + *ttl*) seconds. *ttl* defaults to 432000 (5 days).
 
 ## Pseudo-Records
 
@@ -72,34 +71,33 @@ pseudo-records are **not** optional.
 
 Currently, pseudo-records are defined for the following RR-types:
 
--   #Kname:flags:proto:algorithm:key:ttl:timestamp:lo This generates a
-    DNSKEY record for *name*. *flags*. *proto* and *algorithm* are
-    decimal numbers. At the time of writing, *proto* must be 3.
-    tinydns-sign only supports *algorithm*s 7 (RSA-SHA1), 8 (RSA-SHA256)
-    and 10 (RSA-SHA512). *key* is base-64 encoded key material,
-    depending on the selected *algorithm*. *ttl*, *timestamp* and *lo*
-    are as usual. It is an error to have a DNSKEY pseudo-record in the
-    input without a corresponding *keyfile* containing the matching
-    private key.
+- \#Kname:flags:proto:algorithm:key:ttl:timestamp:lo This generates a
+  DNSKEY record for *name*. *flags*. *proto* and *algorithm* are decimal
+  numbers. At the time of writing, *proto* must be 3. tinydns-sign only
+  supports *algorithm*s 7 (RSA-SHA1), 8 (RSA-SHA256) and 10
+  (RSA-SHA512). *key* is base-64 encoded key material, depending on the
+  selected *algorithm*. *ttl*, *timestamp* and *lo* are as usual. It is
+  an error to have a DNSKEY pseudo-record in the input without a
+  corresponding *keyfile* containing the matching private key.
 
--   #Dname:tag:algorithm:digest:fingerprint:ttl:timestamp:lo This
-    generates a DS record for *name*. *tag* is the key tag, *algorithm*
-    specifies the algorithm of the referenced key and *digest* is the
-    digest type (all in decimal). *fingerprint* is the hex-encoded
-    actual digest value (omitting leading/trailing zeroes is not
-    permitted!). *ttl*, *timestamp* and *lo* are as usual.
+- \#Dname:tag:algorithm:digest:fingerprint:ttl:timestamp:lo This
+  generates a DS record for *name*. *tag* is the key tag, *algorithm*
+  specifies the algorithm of the referenced key and *digest* is the
+  digest type (all in decimal). *fingerprint* is the hex-encoded actual
+  digest value (omitting leading/trailing zeroes is not permitted!).
+  *ttl*, *timestamp* and *lo* are as usual.
 
--   #Pname:algorithm:flags:iter:len:salt:ttl:timestamp:lo This generates
-    an NSEC3PARAM record for *name* with the given *algorithm*, *flags*,
-    *iter*ation count, salt *len*gth and *salt*. If *salt* is empty, a
-    new random salt with the given salt *len*gth (4 bytes if *len* is
-    empty) will be generated. If *salt* is non-empty, it must be a
-    string of hex digits with even length. The salt length is derived
-    from the given salt value, i. e. *len* is ignored in that case.
-    *ttl*, *timestamp* and *lo* are as usual. tinydns-sign currently
-    only supports *algorithm* 1 (SHA-1). At the time of writing, *flags*
-    is defined to be 0, and the *iter*ation count is limited depending
-    on the key length (see RFC-5155).
+- \#Pname:algorithm:flags:iter:len:salt:ttl:timestamp:lo This generates
+  an NSEC3PARAM record for *name* with the given *algorithm*, *flags*,
+  *iter*ation count, salt *len*gth and *salt*. If *salt* is empty, a new
+  random salt with the given salt *len*gth (4 bytes if *len* is empty)
+  will be generated. If *salt* is non-empty, it must be a string of hex
+  digits with even length. The salt length is derived from the given
+  salt value, i. e. *len* is ignored in that case. *ttl*, *timestamp*
+  and *lo* are as usual. tinydns-sign currently only supports
+  *algorithm* 1 (SHA-1). At the time of writing, *flags* is defined to
+  be 0, and the *iter*ation count is limited depending on the key length
+  (see RFC-5155).
 
 # EXIT STATUS
 
@@ -113,11 +111,11 @@ replace an input file.
 # SEE ALSO
 tinydns-data (8)
 RFC-4034
-\<http://tools.ietf.org/html/rfc4034>
+\<http://tools.ietf.org/html/rfc4034\>
 RFC-4035
-\<http://tools.ietf.org/html/rfc4035>
+\<http://tools.ietf.org/html/rfc4035\>
 RFC-5155
-\<http://tools.ietf.org/html/rfc5155>
+\<http://tools.ietf.org/html/rfc5155\>
 #
 LIMITATIONS
 -
@@ -349,7 +347,7 @@ AUTHOR
 2012
 Peter
 Conrad
-\<mailto:conrad@quisquis.de>
+\<mailto:conrad@quisquis.de\>
 This
 program
 is
@@ -437,4 +435,4 @@ program.
 If
 not
 see
-\<http://www.gnu.org/licenses/>.
+\<http://www.gnu.org/licenses/\>.

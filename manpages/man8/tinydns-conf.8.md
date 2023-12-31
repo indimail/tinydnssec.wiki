@@ -40,15 +40,15 @@ on port 53 of *ip*, and to send outgoing packets from *ip*.
 *logacct* must not contain any special characters.
 
 # SEE ALSO
-[tinydns(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns.8),
+[tinydns(8)](https://github.com/indimail/tinydnssec/wiki/tinydns.8),
 svscan(8)
 svc(8)
 multilog(8)
-[axfrdns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/axfrdns-conf.8),
-[rbldns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/rbldns-conf.8),
-[dnscache-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/dnscache-conf.8),
+[axfrdns-conf(8)](https://github.com/indimail/tinydnssec/wiki/axfrdns-conf.8),
+[rbldns-conf(8)](https://github.com/indimail/tinydnssec/wiki/rbldns-conf.8),
+[dnscache-conf(8)](https://github.com/indimail/tinydnssec/wiki/dnscache-conf.8),
 dqcache-conf(8)
-[pickdns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/pickdns-conf.8),
-[curvedns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/curvedns-conf.8),
-[walldns-conf(8)](https://github.com/mbhangui/tinydnssec/wiki/walldns-conf.8),
+[pickdns-conf(8)](https://github.com/indimail/tinydnssec/wiki/pickdns-conf.8),
+[curvedns-conf(8)](https://github.com/indimail/tinydnssec/wiki/curvedns-conf.8),
+[walldns-conf(8)](https://github.com/indimail/tinydnssec/wiki/walldns-conf.8),
 http://cr.yp.to/djbdns.html

@@ -214,7 +214,7 @@ creates an MX record showing *mail.panic.mil* as a mail exchanger for
 *panic.mil* at distance 0, and an A record showing *1.8.7.88* as the IP
 address of *mail.panic.mil*.
 
-#*comment*
+\#*comment*
 
 Comment line. The line is ignored.
 
@@ -388,5 +388,5 @@ for
 **running a DNS server** (http://cr.yp.to/djbdns/run-server.html).
 
 # SEE ALSO
-[tinydns(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns.8)
+[tinydns(8)](https://github.com/indimail/tinydnssec/wiki/tinydns.8)
 http://cr.yp.to/djbdns.html

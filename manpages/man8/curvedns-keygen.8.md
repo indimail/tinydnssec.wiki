@@ -24,9 +24,9 @@ constructed from the uz5 public key and the given *name*.
 
 **curvedns-keygen** was created by the CurveDNS Project.
 
-This man page was written by Peter Conrad \<conrad@quisquis.de>.
+This man page was written by Peter Conrad \<conrad@quisquis.de\>.
 
 # SEE ALSO
-[curvedns(8)](https://github.com/mbhangui/tinydnssec/wiki/curvedns.8),
+[curvedns(8)](https://github.com/indimail/tinydnssec/wiki/curvedns.8),
 http://curvedns.on2it.net/
 http://www.dnscurve.org/

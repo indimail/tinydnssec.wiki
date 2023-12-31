@@ -99,9 +99,9 @@ discouraged.
 
 **curvedns** was created by the CurveDNS Project.
 
-This man page was written by Peter Conrad \<conrad@quisquis.de>.
+This man page was written by Peter Conrad \<conrad@quisquis.de\>.
 
 # SEE ALSO
-[curvedns-keygen(8)](https://github.com/mbhangui/tinydnssec/wiki/curvedns-keygen.8)
+[curvedns-keygen(8)](https://github.com/indimail/tinydnssec/wiki/curvedns-keygen.8)
 http://curvedns.on2it.net/
 http://www.dnscurve.org/

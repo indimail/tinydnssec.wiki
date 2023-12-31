@@ -23,28 +23,31 @@ In versions 1.03 and above: You can pipe **dnstrace** through
 **dnstracesort**(1) for human-friendly output. **dnstrace** can take a
 long time to run, so standard procedure is to save its output in a file:
 
-dnstrace any www.aol.com a.root-servers.net \> AOL &
+      dnstrace any www.aol.com a.root-servers.net > AOL &
 
-Then you can run **dnstracesort**(1) to see the results so far:
+    Then you can run dnstracesort(1) to see the results so far:
 
-dnstracesort \< AOL \| less
+      dnstracesort < AOL | less
 
-The **dnstracesort**(1) output uses *ul* codes for boldface and
-underline; these codes are displayed properly by **less**(1).
+    The dnstracesort(1) output uses ul codes for boldface and
+    underline; these codes are displayed properly by less(1).
 
-Beware that, as of January 2001, **dnstrace** produces more than 5
-megabytes of output for the complete trace of cr.yp.to starting from all
-the root servers. It ends up sending more than 6000 queries to more than
-200 different servers.
+    Beware that, as of January 2001, dnstrace produces more than 5
+    megabytes of output for the complete trace of cr.yp.to starting from all
+    the root servers. It ends up sending more than 6000 queries to more than
+    200 different servers.
+
+    dnstrace exits 111 for temporary errors including when unable to
+    write to descriptor 1.
 
 # SEE ALSO
-[dnsip(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsip.1),
-[dnsipq(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsipq.1),
-[dnsmx(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsmx.1),
-[dnstxt(1)](https://github.com/mbhangui/tinydnssec/wiki/dnstxt.1),
-[dnsqr(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsqr.1),
-[dnsq(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsq.1),
-[dnsname(1)](https://github.com/mbhangui/tinydnssec/wiki/dnsname.1),
+[dnsip(1)](https://github.com/indimail/tinydnssec/wiki/dnsip.1),
+[dnsipq(1)](https://github.com/indimail/tinydnssec/wiki/dnsipq.1),
+[dnsmx(1)](https://github.com/indimail/tinydnssec/wiki/dnsmx.1),
+[dnstxt(1)](https://github.com/indimail/tinydnssec/wiki/dnstxt.1),
+[dnsqr(1)](https://github.com/indimail/tinydnssec/wiki/dnsqr.1),
+[dnsq(1)](https://github.com/indimail/tinydnssec/wiki/dnsq.1),
+[dnsname(1)](https://github.com/indimail/tinydnssec/wiki/dnsname.1),
 less(1)
-[tinydns-get(1)](https://github.com/mbhangui/tinydnssec/wiki/tinydns-get.1),
+[tinydns-get(1)](https://github.com/indimail/tinydnssec/wiki/tinydns-get.1),
 http://cr.yp.to/djbdns.html

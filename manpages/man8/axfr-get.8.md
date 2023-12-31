@@ -57,9 +57,9 @@ addresses for a single name. When there are more than 8 addresses,
 **tinydns**(8) selects a random set of 8 for each query.
 
 # SEE ALSO
-[axfrdns(8)](https://github.com/mbhangui/tinydnssec/wiki/axfrdns.8),
-[tinydns(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns.8),
-[tinydns-data(8)](https://github.com/mbhangui/tinydnssec/wiki/tinydns-data.8),
+[axfrdns(8)](https://github.com/indimail/tinydnssec/wiki/axfrdns.8),
+[tinydns(8)](https://github.com/indimail/tinydnssec/wiki/tinydns.8),
+[tinydns-data(8)](https://github.com/indimail/tinydnssec/wiki/tinydns-data.8),
 tcpclient(1)
 softlimit(8)
 http://cr.yp.to/djbdns.html
