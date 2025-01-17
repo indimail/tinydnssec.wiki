@@ -103,7 +103,7 @@ other qualification procedures:
 
 > Most programs use only */etc/resolv.conf*. They don't know anything
 > about */etc/dnsrewrite* and *\$DNSREWRITEFILE*.
->
+
 > Most long-running programs don't notice changes in */etc/resolv.conf*;
 > they read */etc/resolv.conf* when they start, and they don't reread it
 > until they are restarted. In contrast, the djbdns qualification
@@ -113,7 +113,7 @@ Two minor differences:
 
 > Some programs interpret a *domain* line in */etc/resolv.conf* as
 > specifying a search list consisting of various suffixes of the domain.
->
+
 > Many programs will search the local domain for names *with* dots.
 
 If you want the local domain searched for names with dots, you can set

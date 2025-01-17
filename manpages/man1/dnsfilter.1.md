@@ -31,6 +31,8 @@ the input and looks for more addresses to look up in parallel.
 **-c *n***  
 Do at most *n* DNS queries in parallel. Default: 10.
 
+<!-- -->
+
 **-l *n***  
 Read ahead at most *n* lines. Default: 1000.
 
